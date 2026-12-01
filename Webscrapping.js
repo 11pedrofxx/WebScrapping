@@ -1,7 +1,6 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
 
-
 async function scrap() {
     let paises= []
     const resposta = await axios.get("http://scrapethissite.com/pages/simple/");
