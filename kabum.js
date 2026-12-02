@@ -4,11 +4,13 @@ const cheerio = require("cheerio");
 async function buscar() {
     try {
         const resposta = await axios.get(
-            'https://www.kabum.com.br/busca/gta-6'
-        );
+            'https://www.kabum.com.br/busca/play-5'
+        );  
 
         const $ = cheerio.load(resposta.data);
+
         const rawJson = $("#__NEXT_DATA__").html();
+
 
         if (!rawJson) {
             console.log("Não encontrei a tag #__NEXT_DATA__ no HTML.");
@@ -16,7 +18,11 @@ async function buscar() {
         }
 
         const dados = JSON.parse(rawJson);
-        const produtosBrutos = dados.props?.pageProps?.data?.catalogServer?.data;
+        let dadosCatalogo = dados.props?.pageProps?.data;
+        if (typeof dadosCatalogo === 'string') {
+            dadosCatalogo = JSON.parse(dadosCatalogo);
+        }
+        const produtosBrutos = dadosCatalogo?.catalogServer?.data;
 
         if (!Array.isArray(produtosBrutos)) {
             console.log("Lista de produtos não encontrada em catalogServer.data.");
