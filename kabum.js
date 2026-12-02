@@ -8,7 +8,6 @@ async function buscar() {
         );  
 
         const $ = cheerio.load(resposta.data);
-
         const rawJson = $("#__NEXT_DATA__").html();
 
 
@@ -28,18 +27,17 @@ async function buscar() {
             console.log("Lista de produtos não encontrada em catalogServer.data.");
             return;
         }
-        const jogos = produtosBrutos.map((item) => ({
+        const produtos = produtosBrutos.map((item) => ({
             nome: item.name,
             preco: item.price,
             precoComDesconto: item.priceWithDiscount,
             disponivel: item.available,
         }));
 
-        console.log(`Total de itens extraídos: ${jogos.length}`);
-        console.log(jogos.slice(0, 5));
+        console.log(produtos.slice(0, 5));
 
     } catch (erro) {
-        console.log("Erro na busca:", erro.message);
+        console.log(erro.message);
     }
 }
 
